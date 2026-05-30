@@ -1,73 +1,97 @@
 # Aurora Marketplace
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugin-EF6C00?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+[![MCP](https://img.shields.io/badge/MCP-2025--06--18-21958F)](https://modelcontextprotocol.io/)
+[![Aurora](https://img.shields.io/badge/Aurora-app.aurora--mcp.com-21958F)](https://app.aurora-mcp.com)
+
 Plugins oficiais do **Aurora MCP** pra Claude Code. Um time de 16 especialistas de engenharia (orquestrados pelo Otto) acessíveis via slash commands.
 
-## Como instalar
-
-1. **Crie sua conta** em [app.aurora-mcp.com](https://app.aurora-mcp.com) e gere uma API key no dashboard (scope `mcp:use`).
-
-2. **Adicione o servidor MCP** no Claude Code. Edita seu `mcp.json`:
-
-   ```json
-   {
-     "mcpServers": {
-       "aurora": {
-         "url": "https://app.aurora-mcp.com/api/mcp",
-         "headers": {
-           "Authorization": "Bearer aurora_live_XXXXXXXXXXXX"
-         }
-       }
-     }
-   }
-   ```
-
-3. **Adicione este marketplace** no Claude Code:
-
-   - Abre **Manage Plugins → Marketplaces**
-   - Cola a URL: `https://github.com/adeiltonpessini/aurora-marketplace.git`
-   - Clica **Add**
-
-4. **Instala o plugin** `aurora-team`. Pronto — você ganha:
-
-   - `/aurora <pedido>` — entry-point único. Router decide qual especialista atende.
-   - `/aurora-catalog <busca>` — busca skills/MCPs/repos curados.
-
-## Como funciona
-
-Quando você roda `/aurora <pedido>`, a tool MCP `aurora_team` recebe o texto e:
-
-1. **Router por keywords** identifica a área dominante (security, deploy, frontend, testes, etc).
-2. Despacha pra **persona certa** com o playbook dela completo:
-   - Nora → security/compliance/OWASP/LGPD
-   - Mauro → testes/cobertura/vitest
-   - Davi → deploy/Docker/CI/CD
-   - Leo → React/Next/frontend
-   - Bruno → backend/Prisma/server action
-   - Iris → API/webhook/integrações
-   - Aura → design system/Aurora Glass
-   - Vera → arquitetura/decisões
-   - Clara → IA/RAG/LLM
-   - Edu → firmware/ESP32
-   - Caio → industrial/OPC UA
-   - Tux → Linux/kernel/perf
-   - Sofia → docs/README
-   - Yuri → produto/UX research
-   - Marina → pricing/GTM
-   - **Otto** → orquestra quando é multi-área ou ambíguo
-3. A persona escolhida responde seguindo o **contrato Aurora** (Diagnóstico → Plano → Execução → DoD).
-4. Se precisar de encadeamento, a resposta indica qual tool MCP chamar a seguir (`aurora_nora`, `aurora_bruno`, etc).
-
-## Comandos disponíveis
+## Slash commands disponíveis
 
 | Comando | O que faz |
 |---|---|
-| `/aurora <pedido>` | Entry-point. Router escolhe especialista. |
-| `/aurora-catalog <busca>` | Busca catálogo curado (skills/MCPs/repos) |
+| `/aurora <pedido>` | Router automático — Aurora escolhe a persona certa (Nora pra security, Mauro pra testes, Davi pra deploy, etc) |
+| `/aurora-catalog <busca>` | Busca skills/MCPs/repos curados pela equipe |
 
-Próximas versões vão adicionar atalhos diretos pras personas (`/aurora-secure`, `/aurora-test`, `/aurora-deploy`, etc) e scaffolders.
+## Como instalar
 
-## Sobre
+### 1. Crie sua conta Aurora
 
-- **Site**: [app.aurora-mcp.com](https://app.aurora-mcp.com)
-- **Licença**: MIT
-- **Bug reports / PRs**: [github.com/adeiltonpessini/aurora-marketplace/issues](https://github.com/adeiltonpessini/aurora-marketplace/issues)
+Em [app.aurora-mcp.com](https://app.aurora-mcp.com) → cria conta → gera API key no dashboard (scope `mcp:use`).
+
+### 2. Adiciona o servidor MCP no Claude Code
+
+Edita `~/.claude.json` (Linux/Mac) ou `%APPDATA%\Claude\claude.json` (Windows):
+
+```json
+{
+  "mcpServers": {
+    "aurora": {
+      "url": "https://app.aurora-mcp.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer aurora_live_XXXXXXXXXXXX"
+      }
+    }
+  }
+}
+```
+
+### 3. Adiciona este marketplace
+
+No Claude Code: **Manage Plugins → Marketplaces → Add** → cola:
+
+```
+https://github.com/adeiltonpessini/aurora-marketplace.git
+```
+
+### 4. Instala o plugin `aurora-team`
+
+Vai aparecer na aba **Plugins**. Clica install. Pronto — `/aurora` e `/aurora-catalog` estão no autocomplete.
+
+## Como funciona o router
+
+Quando você executa `/aurora <pedido>`:
+
+1. **Servidor analisa** o texto por keywords
+2. **Despacha pra persona certa** com playbook completo:
+
+| Keyword | Persona | Área |
+|---|---|---|
+| security, owasp, lgpd, auth | 🔒 Nora | Security & Compliance |
+| test, cover, vitest | 🧪 Mauro | QA |
+| deploy, docker, ci, traefik | 🚀 Davi | DevOps |
+| react, next, frontend, jsx | 💻 Leo | Frontend |
+| backend, prisma, server action | ⚙️ Bruno | Backend |
+| webhook, api, openapi | 🔌 Iris | API & Integrations |
+| design system, glass, tokens | 🎨 Aura | Design System |
+| rag, llm, embedding | 🧠 Clara | AI / IA |
+| arquitetura, adr | 🏛️ Vera | Architect |
+| docs, readme, onboarding | 📚 Sofia | Knowledge |
+| pricing, gtm, mrr | 💰 Marina | Pricing |
+| produto, ux research | 🎯 Yuri | Product |
+| linux, kernel, perf | 🐧 Tux | Linux |
+| esp32, firmware | 🔧 Edu | Firmware |
+| opc-ua, scada, industrial | 🏭 Caio | Industrial |
+| _multi-área / ambíguo_ | 🎯 **Otto** | Orquestrador |
+
+3. **Resposta** vem com `[Aurora Router] Pedido roteado para <persona>` no topo, seguido do playbook + plano de execução.
+
+## Planos pagos têm extras
+
+Clientes **Business** e **Enterprise** podem criar **Playbooks Privados** — markdowns próprios com padrões internos da empresa. O router considera esses playbooks ANTES das 16 personas públicas. Veja em [app.aurora-mcp.com/dashboard/playbooks](https://app.aurora-mcp.com/dashboard/playbooks).
+
+## Outras superfícies Aurora
+
+- 🔌 [Servidor MCP](https://app.aurora-mcp.com) — universal (qualquer cliente MCP)
+- 🆚 [Extensão VS Code/Cursor/Windsurf](https://github.com/adeiltonpessini/aurora-vscode) (open source MIT)
+- 📦 Plugin Claude Code (este repo)
+
+## Links
+
+- 🌐 [Site Aurora](https://app.aurora-mcp.com)
+- 🐛 [Reportar bug](https://github.com/adeiltonpessini/aurora-marketplace/issues)
+
+## Licença
+
+[MIT](./LICENSE) © 2026 Aurora MCP
