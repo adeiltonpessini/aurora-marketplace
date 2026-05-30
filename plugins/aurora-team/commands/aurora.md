@@ -1,5 +1,5 @@
 ---
-description: Chama a Equipe Aurora (16 especialistas, orquestrados pelo Otto). Você descreve o problema; Otto planeja e decide quais especialistas entram.
+description: Chama a Equipe Aurora (time crescente de especialistas, orquestrados pelo Otto). Você descreve o problema; Otto planeja e decide quais especialistas entram.
 allowed-tools: ["mcp__aurora__aurora_team"]
 ---
 

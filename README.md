@@ -5,7 +5,7 @@
 [![MCP](https://img.shields.io/badge/MCP-2025--06--18-21958F)](https://modelcontextprotocol.io/)
 [![Aurora](https://img.shields.io/badge/Aurora-app.aurora--mcp.com-21958F)](https://app.aurora-mcp.com)
 
-Plugins oficiais do **Aurora MCP** pra Claude Code. Um time de 16 especialistas de engenharia (orquestrados pelo Otto) acessíveis via slash commands.
+Plugins oficiais do **Aurora MCP** pra Claude Code. Um time de time crescente de especialistas de engenharia (orquestrados pelo Otto) acessíveis via slash commands.
 
 ## Slash commands disponíveis
 
@@ -79,7 +79,7 @@ Quando você executa `/aurora <pedido>`:
 
 ## Planos pagos têm extras
 
-Clientes **Business** e **Enterprise** podem criar **Playbooks Privados** — markdowns próprios com padrões internos da empresa. O router considera esses playbooks ANTES das 16 personas públicas. Veja em [app.aurora-mcp.com/dashboard/playbooks](https://app.aurora-mcp.com/dashboard/playbooks).
+Clientes **Business** e **Enterprise** podem criar **Playbooks Privados** — markdowns próprios com padrões internos da empresa. O router considera esses playbooks ANTES das personas públicas. Veja em [app.aurora-mcp.com/dashboard/playbooks](https://app.aurora-mcp.com/dashboard/playbooks).
 
 ## Outras superfícies Aurora
 

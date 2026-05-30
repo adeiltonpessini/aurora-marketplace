@@ -2,7 +2,7 @@
   "$schema": "https://docs.anthropic.com/claude-code/plugins/marketplace-schema.json",
   "name": "aurora-marketplace",
   "displayName": "Aurora MCP — Equipe de IA",
-  "description": "Plugins oficiais do Aurora MCP. Um time de 16 especialistas (orquestrados pelo Otto) acessíveis via slash commands no Claude Code. Conecta no servidor MCP em app.aurora-mcp.com.",
+  "description": "Plugins oficiais do Aurora MCP. Um time crescente de especialistas (orquestrados pelo Otto) acessíveis via slash commands no Claude Code. Conecta no servidor MCP em app.aurora-mcp.com.",
   "homepage": "https://app.aurora-mcp.com",
   "owner": {
     "name": "Aurora MCP",
@@ -13,7 +13,7 @@
       "name": "aurora-team",
       "source": "./plugins/aurora-team",
       "displayName": "Aurora Team",
-      "description": "Slash commands /aurora e /aurora-catalog. Despacham pro servidor MCP da Aurora — Otto recebe o pedido e orquestra os 16 especialistas (Vera, Bruno, Iris, Leo, Aura, Clara, Edu, Nora, Davi, Mauro, Sofia, Yuri, Marina, Tux, Caio).",
+      "description": "Slash commands /aurora e /aurora-catalog. Despacham pro servidor MCP da Aurora — Otto recebe o pedido e orquestra o time crescente de especialistas (Vera, Bruno, Iris, Leo, Aura, Clara, Edu, Nora, Davi, Mauro, Sofia, Yuri, Marina, Tux, Caio, e mais).",
       "version": "0.1.0",
       "tags": ["mcp", "agents", "team", "orchestrator", "aurora"]
     }

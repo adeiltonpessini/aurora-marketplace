@@ -2,7 +2,7 @@
   "$schema": "https://docs.anthropic.com/claude-code/plugins/plugin-schema.json",
   "name": "aurora-team",
   "displayName": "Aurora Team",
-  "description": "Acesso direto à Equipe Aurora (16 especialistas) via /aurora e /aurora-catalog. Despacha pro servidor MCP da Aurora — você descreve o problema, Otto decide quais especialistas entram.",
+  "description": "Acesso direto à Equipe Aurora (time crescente de especialistas) via /aurora e /aurora-catalog. Despacha pro servidor MCP da Aurora — você descreve o problema, Otto decide quais especialistas entram.",
   "version": "0.1.0",
   "author": {
     "name": "Aurora MCP",
