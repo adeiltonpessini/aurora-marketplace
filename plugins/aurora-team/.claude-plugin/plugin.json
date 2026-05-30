@@ -1,0 +1,21 @@
+{
+  "$schema": "https://docs.anthropic.com/claude-code/plugins/plugin-schema.json",
+  "name": "aurora-team",
+  "displayName": "Aurora Team",
+  "description": "Acesso direto à Equipe Aurora (16 especialistas) via /aurora e /aurora-catalog. Despacha pro servidor MCP da Aurora — você descreve o problema, Otto decide quais especialistas entram.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Aurora MCP",
+    "url": "https://app.aurora-mcp.com"
+  },
+  "homepage": "https://app.aurora-mcp.com",
+  "license": "MIT",
+  "requirements": {
+    "mcp": {
+      "aurora": {
+        "url": "https://app.aurora-mcp.com/api/mcp",
+        "description": "Requer uma conta no app.aurora-mcp.com pra gerar a API key (Bearer)."
+      }
+    }
+  }
+}
